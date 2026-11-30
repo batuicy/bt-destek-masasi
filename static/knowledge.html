@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BT Bilgi Bankası</title><link rel="stylesheet" href="/style.css"><script defer src="/knowledge.js"></script></head>
+<body><header><div class="shell brand"><span class="mark">BT</span> Bilgi Bankası <a class="backup" href="/">Destek Masası</a></div></header>
+<main class="shell"><h1>Çözüm rehberleri</h1><p class="intro">Bir belirti arayın veya daha sonra kullanmak üzere bir çözüm kaydedin.</p>
+<section class="panel library"><div class="dialog-heading"><h2>Bilgi bankası</h2><button id="new">Yeni rehber</button></div>
+<div class="filters"><label>Rehberlerde ara<input type="search" id="query" placeholder="Örn. yazıcı, sinyal yok"></label>
+<label>Kategori<select id="filter"><option value="">Tümü</option></select></label></div>
+<p id="message" role="status"></p><div id="library"></div></section>
+<dialog id="editor" aria-labelledby="caption"><div class="dialog-heading"><h2 id="caption">Yeni rehber</h2><button id="cancel" class="secondary">Vazgeç</button></div>
+<form id="form"><label>Başlık<input name="title" required maxlength="140"></label>
+<label>Kategori<select name="category"></select></label>
+<label>Belirti<textarea rows="3" name="symptom" required maxlength="2000"></textarea></label>
+<label>Çözüm adımları<textarea rows="7" name="steps" required maxlength="6000" placeholder="Her adımı ayrı bir satıra yazın"></textarea></label>
+<p id="error" role="alert" class="error"></p><button id="save">Rehberi kaydet</button></form></dialog></main></body></html>
