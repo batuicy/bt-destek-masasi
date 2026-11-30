@@ -148,6 +148,7 @@ function openTicket(ticket) {
   }));
   if (!related.length) get("related").textContent = "Bu cihaz için başka talep bulunmuyor.";
   showHistory(ticket);
+  get("inventory-card").href = "/cihazlar?" + new URLSearchParams({serial: ticket.computer});
   get("detail-title").textContent = ticketNumber(ticket.id) + " · " + ticket.computer;
   get("detail-meta").textContent = [ticket.category, ticket.priority, dateText(ticket.created_at)].join(" · ");
   get("detail-description").textContent = ticket.description;

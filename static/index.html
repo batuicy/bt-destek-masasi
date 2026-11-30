@@ -9,7 +9,7 @@
   <script src="/app.js" defer></script>
 </head>
 <body>
-  <header><div class="shell brand"><span class="mark" aria-hidden="true">BT</span> Destek Masası <a class="backup" href="/bilgi-bankasi">Bilgi bankası</a> <a class="backup next" href="/backup" download="destek-yedek.sqlite3">Yedek indir</a></div></header>
+  <header><div class="shell brand"><span class="mark" aria-hidden="true">BT</span> Destek Masası <a class="backup" href="/cihazlar">Cihazlar</a> <a class="backup" href="/bilgi-bankasi">Bilgi bankası</a> <a class="backup next" href="/backup" download="destek-yedek.sqlite3">Yedek indir</a></div></header>
   <main class="shell">
     <h1>Destek talepleri</h1>
     <p class="intro">Bilgisayar sorunlarını kaydedin ve çözüme kadar takip edin.</p>
@@ -50,7 +50,7 @@
   </main>
   <dialog id="detail" aria-labelledby="detail-title">
     <div class="dialog-heading"><h2 id="detail-title"></h2><button type="button" class="secondary" id="dismiss">Kapat</button></div>
-    <p id="detail-meta" class="muted"></p>
+    <a id="inventory-card" href="/cihazlar">Envanter kartı</a><p id="detail-meta" class="muted"></p>
     <h3>Sorun açıklaması</h3><p id="detail-description" class="multiline"></p>
     <div id="resolved" hidden><a id="guide-link" class="guide-link">Bilgi bankasında rehberi aç veya oluştur</a><h3>Çözüm notu</h3><p id="detail-resolution" class="multiline"></p><p id="detail-closed" class="muted"></p></div>
     <details id="activity"><summary>İşlem geçmişi</summary><div id="events"></div></details>

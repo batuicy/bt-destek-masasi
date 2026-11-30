@@ -4,9 +4,10 @@ import re
 import sqlite3
 import sys
 import webbrowser
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, parse_qs
 
 import knowledge
+import inventory
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -47,6 +48,7 @@ def initialize():
 
 
         knowledge.initialize(connection, timestamp())
+        inventory.initialize(connection)
         columns = {row["name"] for row in connection.execute("PRAGMA table_info(tickets)")}
         if "stage" not in columns:
             connection.execute("ALTER TABLE tickets ADD COLUMN stage TEXT NOT NULL DEFAULT 'Yeni'")
@@ -109,6 +111,12 @@ class Handler(BaseHTTPRequestHandler):
                         target.close()
                 self.respond(200, path.read_bytes(), "application/octet-stream")
             return
+        if route == "/cihazlar":
+            serial = parse_qs(urlsplit(self.path).query).get("serial", [""])[0]
+            with database() as connection:
+                body = inventory.page(connection, serial)
+            self.respond(200, body.encode(), "text/html; charset=utf-8")
+            return
         if history:
             with database() as connection:
                 rows = connection.execute("SELECT created_at, message FROM events WHERE ticket_id=? ORDER BY id", (int(history[1]),)).fetchall()
@@ -132,7 +140,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         closing = re.fullmatch(r"/api/tickets/([1-9][0-9]{0,17})/(close|update)", self.path)
         article = re.fullmatch(r"/api/articles(?:/([1-9][0-9]{0,17}))?", self.path)
-        if self.path != "/api/tickets" and not closing and not article:
+        if self.path not in ("/api/tickets", "/api/assets") and not closing and not article:
             self.json(404, {"error": "İşlem bulunamadı."})
             return
         if self.headers.get_content_type() != "application/json":
@@ -148,7 +156,11 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError("İstek okunamadı.") from error
             if not isinstance(data, dict):
                 raise ValueError("Talep bilgileri geçersiz.")
-            if article:
+            if self.path == "/api/assets":
+                with database() as connection:
+                    inventory.save(connection, data, timestamp())
+                self.json(200, {"serial": data["serial"]})
+            elif article:
                 self.save_article(int(article[1]) if article[1] else None, data)
             elif closing and closing[2] == "update":
                 self.update_ticket(int(closing[1]), data)

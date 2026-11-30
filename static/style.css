@@ -83,3 +83,13 @@ summary { cursor:pointer; font-weight:650; }
 .guide-link { display:inline-block; color:#214bb4; margin-block:8px; }
 .backup.next { margin-left:0; }
 .brand { flex-wrap:wrap; padding-block:8px; }
+
+/* Inventory cards */
+.inventory .layout { margin: 1.5rem 0; }
+.inventory .panel { overflow-x: auto; }
+.inventory table { width: 100%; border-collapse: collapse; }
+.inventory td, .inventory th { text-align: left; padding: .6rem; border-bottom: 1px solid var(--border); }
+.inventory h3 { margin-top: 1.2rem; }
+.inventory #err { color: #a12824; }
+.inventory li { margin: .45rem 0; }
+@media (max-width: 640px) { .brand { flex-wrap: wrap; padding-block: 8px; } }
